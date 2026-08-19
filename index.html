@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[ИМЕ НА СТУДИО] — Архитектурно студио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&family=Domine:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-cream:#faf7f2;
+    --bg-white:#ffffff;
+    --charcoal:#2a2b28;
+    --charcoal-deep:#1c1d1b;
+    --green-deep:#5c5f45;
+    --wood:#b98a5e;
+    --wood-light:#e7d9c9;
+    --text-dark:#232320;
+    --text-muted:#6f6c66;
+    --text-light:#f4f1ea;
+    --line:#e2ddd3;
+    --radius:999px;
+    --maxw:1240px;
+    --serif:"Georgia","Times New Roman",serif;
+    --sans:"Helvetica Neue",Arial,sans-serif;
+    --terracotta:#a06b37;
+    --slate-dark:#2f3b3f;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;scroll-padding-top:90px;}
+
+  body{
+    font-family:var(--sans);
+    color:var(--text-dark);
+    background:var(--bg-cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,.ph{display:block;}
+
+  a{color:inherit;text-decoration:none;}
+
+  ul{list-style:none;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  h1,h2,h3{
+    font-family:var(--serif);
+    font-weight:400;
+    letter-spacing:0.5px;
+  }
+
+  /* Placeholder image blocks */
+  .ph{
+    background:repeating-linear-gradient(135deg,#d8d3c8,#d8d3c8 12px,#cfc9bc 12px,#cfc9bc 24px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#8a8477;
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    text-align:center;
+    border:1px solid #c7c0b1;
+  }
+  img.ph{
+    display:block;
+    object-fit:cover;
+    border:none;
+    color:transparent;
+  }
+  .img-wrap{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+  }
+  .stock-tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    z-index:2;
+    background:rgba(20,20,18,0.6);
+    color:#f4f1ea;
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:5px 10px;
+    border-radius:3px;
+    pointer-events:none;
+  }
+
+  /* Fade in on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* Gallery staggered fade-in */
+  .card.reveal{transform:translateY(24px);}
+  .card:nth-child(3n+1){transition-delay:0s;}
+  .card:nth-child(3n+2){transition-delay:0.12s;}
+  .card:nth-child(3n+3){transition-delay:0.24s;}
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    padding:28px 0;
+    transition:background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+  }
+  header .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+  }
+  header.scrolled{
+    background:rgba(250,247,242,0.92);
+    backdrop-filter:blur(8px);
+    padding:16px 0;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .nav-group{
+    display:flex;
+    align-items:center;
+    gap:32px;
+  }
+  .nav-right-links{
+    display:flex;
+    gap:32px;
+  }
+  .lang-switch{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .lang-btn{
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    font-family:var(--sans);
+    font-size:12px;
+    letter-spacing:1.2px;
+    color:var(--text-light);
+    opacity:0.6;
+    padding:2px 0;
+    transition:opacity 0.3s ease,color 0.3s ease;
+  }
+  .lang-btn.active{opacity:1;text-decoration:underline;text-underline-offset:4px;}
+  .lang-btn:hover{opacity:1;}
+  header.scrolled .lang-btn{color:var(--text-dark);}
+  .lang-sep{
+    color:var(--text-light);
+    opacity:0.4;
+    font-size:12px;
+  }
+  header.scrolled .lang-sep{color:var(--text-dark);}
+  @media (max-width:960px){
+    .lang-switch{display:none;}
+  }
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:32px;
+    height:24px;
+    flex-shrink:0;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding:0;
+  }
+  .hamburger span{
+    display:block;
+    width:100%;
+    height:1.5px;
+    background:var(--text-light);
+    transition:background 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  }
+  header.scrolled .hamburger span{background:var(--text-dark);}
+  .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  @media (max-width:960px){
+    .hamburger{display:flex;}
+    .nav-group{display:none;}
+  }
+
+  .mobile-menu{
+    position:fixed;
+    top:0;left:0;right:0;
+    background:var(--charcoal-deep);
+    padding:110px 32px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:36px;
+    transform:translateY(-100%);
+    opacity:0;
+    visibility:hidden;
+    transition:transform 0.4s ease, opacity 0.4s ease, visibility 0.4s;
+    z-index:99;
+  }
+  .mobile-menu.open{
+    transform:translateY(0);
+    opacity:1;
+    visibility:visible;
+  }
+  .mobile-nav-links{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .mobile-nav-links a{
+    font-family:var(--serif);
+    font-size:22px;
+    letter-spacing:1px;
+    color:var(--text-light);
+  }
+  .mobile-lang-switch{
+    gap:14px;
+  }
+  .mobile-lang-switch .lang-btn{
+    color:var(--text-light);
+    opacity:0.6;
+    font-size:14px;
+  }
+  .mobile-lang-switch .lang-btn.active{opacity:1;}
+  .mobile-lang-switch .lang-sep{color:var(--text-light);opacity:0.4;}
+  @media (min-width:961px){
+    .mobile-menu{display:none;}
+  }
+  .nav-right-links a{
+    font-size:13px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--text-light);
+    position:relative;
+    padding-bottom:4px;
+  }
+  header.scrolled .nav-right-links a{color:var(--text-dark);}
+  .nav-right-links a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:1px;
+    background:currentColor;
+    transition:width 0.3s ease;
+  }
+  .nav-right-links a:hover::after{width:100%;}
+  .nav-right-links a.active::after{width:100%;}
+
+  .logo{
+    font-family:var(--serif);
+    font-size:22px;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    color:var(--text-light);
+    white-space:nowrap;
+  }
+  header.scrolled .logo{color:var(--text-dark);}
+  .btn-outline{
+    display:inline-block;
+    padding:11px 26px;
+    border:1px solid var(--text-light);
+    border-radius:var(--radius);
+    font-size:13px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--text-light);
+    transition:background 0.3s ease,color 0.3s ease;
+  }
+  header.scrolled .btn-outline{
+    border-color:var(--charcoal);
+    color:var(--charcoal);
+  }
+  .btn-outline:hover{
+    background:var(--text-light);
+    color:var(--charcoal);
+  }
+  header.scrolled .btn-outline:hover{
+    background:var(--charcoal);
+    color:var(--text-light);
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    z-index:0;
+    height:100vh;
+    min-height:560px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    color:var(--text-light);
+  }
+  .hero-slide-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    z-index:0;
+    transform:scale(1);
+    transition:opacity 1.8s ease, transform 1.8s ease;
+  }
+  .hero-slide-img.active{
+    opacity:1;
+    z-index:1;
+    animation:heroImgZoom 7s ease-out forwards;
+  }
+  @keyframes heroImgZoom{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.08); }
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(20,20,18,0.55) 0%, rgba(20,20,18,0.1) 45%, rgba(20,20,18,0.4) 100%);
+    z-index:1;
+  }
+  .hero-text-wrap{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+  }
+  .hero-text-mask{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    max-width:92vw;
+  }
+  .hero-slide-text{
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .hero-line-mask{
+    overflow:hidden;
+    flex-shrink:0;
+    min-width:max-content;
+  }
+  .hero-line-row{
+    display:flex;
+    align-items:baseline;
+    gap:0.3em;
+    flex-shrink:0;
+    min-width:max-content;
+  }
+  .hero-line-mask span{
+    display:inline-block;
+    transform:translateX(-110%);
+    font-family:'Montserrat', var(--sans);
+    font-weight:300;
+    font-size:clamp(38px,6.8vw,92px);
+    line-height:1.3;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    color:var(--text-light);
+    white-space:nowrap;
+  }
+  .hero-text-mask.active .hero-line-mask span{
+    animation:heroTextReveal 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-text-mask.active .hero-line-mask:nth-child(2) span{
+    animation-delay:0.25s;
+  }
+  .hero-line-mask.from-right span{
+    transform:translateX(110%);
+  }
+  .hero-text-mask.active .hero-line-mask.from-right span{
+    animation-delay:0.5s;
+  }
+  .hero-line-mask.from-bottom span{
+    transform:translateY(110%);
+  }
+  .hero-text-mask.active .hero-line-mask.from-bottom span{
+    animation-name:heroTextRevealY;
+    animation-delay:0s;
+  }
+  @keyframes heroTextReveal{
+    to{ transform:translateX(0); }
+  }
+  @keyframes heroTextRevealY{
+    to{ transform:translateY(0); }
+  }
+  .hero-text-mask.active .hero-line-mask.seq-1 span{
+    animation-delay:0.35s;
+    animation-duration:1.2s;
+  }
+  .hero-text-mask.active .hero-line-mask.seq-2 span{
+    animation-delay:0.7s;
+  }
+  .hero-text-mask.exiting .hero-line-mask span{
+    animation:heroTextFadeOut 0.6s ease-in forwards;
+  }
+  @keyframes heroTextFadeOut{
+    from{ opacity:1; transform:translateX(0); }
+    to{ opacity:0; transform:translateX(0); }
+  }
+  @media (max-width:700px){
+    .hero-line-mask span{
+      letter-spacing:3px;
+      white-space:normal;
+    }
+    .hero-text-mask{
+      max-width:88vw;
+    }
+  }
+  .hero-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+    background:transparent;
+    border:none;
+    color:var(--text-light);
+    font-size:26px;
+    line-height:1;
+    padding:22px 18px;
+    cursor:pointer;
+    opacity:0.75;
+    transition:opacity 0.3s ease;
+  }
+  .hero-arrow:hover{opacity:1;}
+  .hero-arrow.prev{left:6px;}
+  .hero-arrow.next{right:6px;}
+  @media (max-width:700px){
+    .hero-arrow{font-size:20px; padding:14px 10px;}
+  }
+  .scroll-indicator{
+    position:absolute;
+    bottom:36px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    color:var(--text-light);
+  }
+  .scroll-indicator svg{
+    display:block;
+    animation:scrollBounce 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollBounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+  }
+  /* ============ INTRO SPLIT ============ */
+  .intro-diagonal{
+    position:relative;
+    background:var(--bg-white);
+    margin-top:-60px;
+    padding:160px 0 90px;
+    clip-path:polygon(0 60px, 100% 0, 100% 100%, 0 100%);
+  }
+  @media (max-width:700px){
+    .intro-diagonal{
+      margin-top:-40px;
+      padding-top:140px;
+      clip-path:polygon(0 40px, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  .intro-grid{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 40px;
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:50px;
+    align-items:start;
+  }
+  .intro-grid h2{
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:clamp(36px,4.8vw,58px);
+    line-height:1.25;
+    letter-spacing:0;
+    color:var(--terracotta);
+  }
+  .intro-text{
+    font-family:'Domine',serif;
+    font-size:21px;
+    line-height:1.7;
+    color:var(--slate-dark);
+  }
+  @media (max-width:860px){
+    .intro-grid{grid-template-columns:1fr;gap:28px;}
+  }
+
+  /* ============ SECTION HEADINGS ============ */
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 64px;
+    padding:0 20px;
+  }
+  .section-head .kicker{
+    display:block;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,4vw,42px);
+    color:var(--text-dark);
+    margin-bottom:16px;
+  }
+  .section-head p{
+    color:var(--text-muted);
+    font-size:15px;
+  }
+
+  section{
+    padding:110px 0;
+  }
+
+  /* ============ PHILOSOPHY (alternating) ============ */
+  .philosophy{padding:0;}
+  .phi-block{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:560px;
+  }
+  .phi-block .img-side{position:relative;aspect-ratio:3/2;}
+  .phi-block .img-side .ph{
+    width:100%;
+    height:100%;
+    min-height:560px;
+  }
+  .phi-block .text-side{
+    background:var(--green-deep);
+    color:var(--text-light);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .phi-block .text-side::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url('images/tree-rings-olive-v2.webp');
+    background-size:130%;
+    background-position:38% 45%;
+    background-repeat:no-repeat;
+    pointer-events:none;
+    z-index:0;
+  }
+  .phi-block .text-side > *{
+    position:relative;
+    z-index:1;
+  }
+  .phi-block.alt{
+    grid-template-columns:1fr 1fr;
+  }
+  .phi-block.alt .img-side{order:2;position:relative;}
+  .phi-block.alt .img-side::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse 70% 60% at 15% 10%, rgba(255,255,255,0.85), rgba(255,255,255,0) 60%);
+    pointer-events:none;
+  }
+  .phi-block.alt .text-side{
+    order:1;
+    background-color:var(--slate-dark);
+    background-image:url('images/process-panel-texture.webp');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    position:relative;
+    overflow:hidden;
+  }
+  .phi-block.alt .text-side::before{
+    content:none;
+  }
+  .text-side .kicker{
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--wood-light);
+    margin-bottom:20px;
+  }
+  .text-side h3{
+    font-size:clamp(24px,3vw,34px);
+    margin-bottom:22px;
+    line-height:1.3;
+  }
+  .text-side p{
+    color:#d8d5cc;
+    font-size:15px;
+    margin-bottom:30px;
+    max-width:420px;
+  }
+  .link-arrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--text-light);
+    border-bottom:1px solid rgba(244,241,234,0.4);
+    padding-bottom:6px;
+    width:fit-content;
+    transition:border-color 0.3s ease, gap 0.3s ease;
+  }
+  .link-arrow:hover{
+    gap:16px;
+    border-color:var(--text-light);
+  }
+
+  /* ============ SERVICES ============ */
+  .services-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .services-grid .img-side{position:relative;}
+  .services-grid .ph{
+    width:100%;
+    aspect-ratio:4/5;
+  }
+  .service-item{
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .service-item:last-child{border-bottom:1px solid var(--line);}
+  .service-item h4{
+    font-family:var(--serif);
+    font-size:20px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .service-item h4 span.no{
+    font-size:13px;
+    color:var(--terracotta);
+    font-family:var(--sans);
+  }
+  .service-item p{
+    color:var(--text-muted);
+    font-size:14.5px;
+    max-width:440px;
+  }
+
+  /* ============ PROJECTS GALLERY ============ */
+  .filters{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .filter-btn{
+    padding:10px 22px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    background:transparent;
+    cursor:pointer;
+    transition:all 0.3s ease;
+  }
+  .filter-btn:hover{
+    border-color:var(--charcoal);
+    color:var(--charcoal);
+  }
+  .filter-btn.active{
+    background:var(--charcoal);
+    border-color:var(--charcoal);
+    color:var(--text-light);
+  }
+
+  .masonry{
+    column-count:3;
+    column-gap:24px;
+  }
+  .card{
+    break-inside:avoid;
+    margin-bottom:24px;
+    position:relative;
+    overflow:hidden;
+    border-radius:4px;
+    cursor:pointer;
+    display:none;
+  }
+  .card.show{display:block;}
+  .card .ph{
+    width:100%;
+    transition:transform 0.6s ease;
+  }
+  .card:nth-child(3n+1) .ph{height:420px;}
+  .card:nth-child(3n+2) .ph{height:300px;}
+  .card:nth-child(3n+3) .ph{height:360px;}
+  .card:hover .ph{transform:scale(1.06);}
+  .card-overlay{
+    position:absolute;
+    left:0;right:0;bottom:0;
+    padding:22px 20px;
+    background:linear-gradient(to top, rgba(20,20,18,0.82), transparent);
+    color:var(--text-light);
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 0.35s ease, transform 0.35s ease;
+  }
+  .card:hover .card-overlay{opacity:1;transform:translateY(0);}
+  .card-overlay .cat{
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--wood-light);
+    display:block;
+    margin-bottom:4px;
+  }
+  .card-overlay .name{
+    font-family:var(--serif);
+    font-size:19px;
+  }
+
+  .center-btn{
+    display:flex;
+    justify-content:center;
+    margin-top:56px;
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonial{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:520px;
+  }
+  .testimonial .ph{
+    width:100%;
+    height:100%;
+    min-height:420px;
+  }
+  .testimonial-text{
+    background:var(--charcoal);
+    color:var(--text-light);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px 90px;
+  }
+  .stars{
+    color:var(--wood-light);
+    font-size:20px;
+    letter-spacing:4px;
+    margin-bottom:28px;
+  }
+  .testimonial-text blockquote{
+    font-family:var(--serif);
+    font-size:clamp(20px,2.4vw,26px);
+    line-height:1.55;
+    margin-bottom:28px;
+  }
+  .testimonial-text .author{
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--wood-light);
+  }
+
+  /* ============ FOOTER / CONTACT ============ */
+  footer{
+    background:var(--charcoal-deep);
+    color:var(--text-light);
+    padding-top:110px;
+  }
+  .footer-cta{
+    text-align:center;
+    padding:0 20px 90px;
+  }
+  .footer-cta h2{
+    font-size:clamp(32px,5vw,58px);
+    max-width:800px;
+    margin:0 auto;
+    line-height:1.25;
+  }
+  .footer-cta h2 .arrow-inline{color:var(--wood-light);}
+
+  .footer-main{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    padding-bottom:80px;
+    border-top:1px solid rgba(244,241,234,0.12);
+    padding-top:70px;
+  }
+  .footer-contact h3, .footer-form h3{
+    font-family:var(--serif);
+    font-size:20px;
+    margin-bottom:26px;
+  }
+  .contact-line{
+    margin-bottom:18px;
+    font-size:15px;
+    color:#d8d5cc;
+  }
+  .contact-line strong{
+    display:block;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--wood-light);
+    margin-bottom:5px;
+  }
+  .social-icons{
+    display:flex;
+    gap:16px;
+    margin-top:34px;
+  }
+  .social-icons a{
+    width:42px;height:42px;
+    border:1px solid rgba(244,241,234,0.3);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    transition:all 0.3s ease;
+  }
+  .social-icons a:hover{
+    background:var(--text-light);
+    color:var(--charcoal-deep);
+    border-color:var(--text-light);
+  }
+
+  .footer-form form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .footer-form label{
+    font-size:11px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:#b7b3a8;
+    margin-bottom:6px;
+    display:block;
+  }
+  .footer-form input,
+  .footer-form textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(244,241,234,0.3);
+    padding:10px 0;
+    color:var(--text-light);
+    font-size:15px;
+    font-family:var(--sans);
+    transition:border-color 0.3s ease;
+  }
+  .footer-form input:focus,
+  .footer-form textarea:focus{
+    outline:none;
+    border-color:var(--wood-light);
+  }
+  .footer-form textarea{resize:vertical;min-height:80px;}
+  .footer-form button{
+    margin-top:10px;
+    align-self:flex-start;
+    padding:13px 34px;
+    border:1px solid var(--text-light);
+    border-radius:var(--radius);
+    background:transparent;
+    color:var(--text-light);
+    font-size:13px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:all 0.3s ease;
+  }
+  .footer-form button:hover{
+    background:var(--text-light);
+    color:var(--charcoal-deep);
+  }
+  .form-status{
+    display:none;
+    margin-top:14px;
+    font-size:13.5px;
+    color:var(--wood-light);
+  }
+  .form-status.visible{display:block;}
+
+  .footer-bottom{
+    border-top:1px solid rgba(244,241,234,0.12);
+    padding:26px 0;
+    text-align:center;
+    font-size:12.5px;
+    color:#8a8677;
+    letter-spacing:0.5px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:960px){
+    .nav-right-links{display:none;}
+    .phi-block, .phi-block.alt{grid-template-columns:1fr;}
+    .phi-block .img-side{order:1 !important;}
+    .phi-block .text-side{order:2 !important;padding:60px 36px;}
+    .phi-block .img-side .ph{min-height:340px;}
+    .services-grid{grid-template-columns:1fr;}
+    .masonry{column-count:2;}
+    .testimonial{grid-template-columns:1fr;}
+    .testimonial-text{padding:60px 36px;}
+    .footer-main{grid-template-columns:1fr;gap:50px;}
+    .wrap{padding:0 24px;}
+  }
+  @media (max-width:560px){
+    .masonry{column-count:1;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="logo" data-bg-html="[ИМЕ НА СТУДИО]" data-en-html="[STUDIO NAME]">[ИМЕ НА СТУДИО]</div>
+    <div class="nav-group">
+      <nav class="nav-right-links">
+        <a href="#projects" data-bg-html="Проекти" data-en-html="Projects">Проекти</a>
+        <a href="#services" data-bg-html="Услуги" data-en-html="Services">Услуги</a>
+        <a href="#philosophy" data-bg-html="За нас" data-en-html="About">За нас</a>
+        <a href="#contact" data-bg-html="Контакти" data-en-html="Contact">Контакти</a>
+      </nav>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="bg">BG</button>
+        <span class="lang-sep">/</span>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Отвори меню" aria-expanded="false" data-bg-aria="Отвори меню" data-en-aria="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-nav-links">
+    <a href="#projects" data-bg-html="Проекти" data-en-html="Projects">Проекти</a>
+    <a href="#services" data-bg-html="Услуги" data-en-html="Services">Услуги</a>
+    <a href="#philosophy" data-bg-html="За нас" data-en-html="About">За нас</a>
+    <a href="#contact" data-bg-html="Контакти" data-en-html="Contact">Контакти</a>
+  </nav>
+  <div class="lang-switch mobile-lang-switch">
+    <button class="lang-btn" data-lang="bg">BG</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="heroCarousel">
+  <img class="hero-slide-img active" src="images/hero-1.webp" alt="Модерна къща с басейн през деня" data-bg-alt="Модерна къща с басейн през деня" data-en-alt="Modern house with a pool in daylight">
+  <img class="hero-slide-img" src="images/hero-2.webp" alt="Съвременна архитектурна фасада" data-bg-alt="Съвременна архитектурна фасада" data-en-alt="Contemporary architectural facade">
+  <img class="hero-slide-img" src="images/hero-3.webp" alt="Къща с вътрешен двор и осветен басейн вечер" data-bg-alt="Къща с вътрешен двор и осветен басейн вечер" data-en-alt="House with a courtyard and illuminated pool at night">
+  <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
+
+  <div class="hero-text-wrap">
+    <div class="hero-text-mask active">
+      <h1 class="hero-slide-text"
+        data-bg-html='<span class="hero-line-mask seq-1"><span>Архитектура,</span></span>
+        <span class="hero-line-mask seq-1"><span>вдъхновена</span></span>
+        <span class="hero-line-row">
+          <span class="hero-line-mask from-bottom"><span>от</span></span>
+          <span class="hero-line-mask from-right seq-2"><span>живота</span></span>
+        </span>'
+        data-en-html='<span class="hero-line-mask seq-1"><span>Architecture,</span></span>
+        <span class="hero-line-mask seq-1"><span>inspired</span></span>
+        <span class="hero-line-row">
+          <span class="hero-line-mask from-bottom"><span>by</span></span>
+          <span class="hero-line-mask from-right seq-2"><span>life</span></span>
+        </span>'>
+        <span class="hero-line-mask seq-1"><span>Архитектура,</span></span>
+        <span class="hero-line-mask seq-1"><span>вдъхновена</span></span>
+        <span class="hero-line-row">
+          <span class="hero-line-mask from-bottom"><span>от</span></span>
+          <span class="hero-line-mask from-right seq-2"><span>живота</span></span>
+        </span>
+      </h1>
+    </div>
+    <div class="hero-text-mask">
+      <h1 class="hero-slide-text"
+        data-bg-html='<span class="hero-line-mask"><span>Дизайн</span></span>
+        <span class="hero-line-mask"><span>отвъд времето</span></span>'
+        data-en-html='<span class="hero-line-mask"><span>Design</span></span>
+        <span class="hero-line-mask"><span>beyond time</span></span>'>
+        <span class="hero-line-mask"><span>Дизайн</span></span>
+        <span class="hero-line-mask"><span>отвъд времето</span></span>
+      </h1>
+    </div>
+    <div class="hero-text-mask">
+      <h1 class="hero-slide-text"
+        data-bg-html='<span class="hero-line-mask"><span>Не просто сгради.</span></span>
+        <span class="hero-line-mask from-right"><span>Преживявания.</span></span>'
+        data-en-html='<span class="hero-line-mask"><span>Not just buildings.</span></span>
+        <span class="hero-line-mask from-right"><span>Experiences.</span></span>'>
+        <span class="hero-line-mask"><span>Не просто сгради.</span></span>
+        <span class="hero-line-mask from-right"><span>Преживявания.</span></span>
+      </h1>
+    </div>
+  </div>
+
+  <button class="hero-arrow prev" aria-label="Предишен слайд" data-bg-aria="Предишен слайд" data-en-aria="Previous slide">&#10094;</button>
+  <button class="hero-arrow next" aria-label="Следващ слайд" data-bg-aria="Следващ слайд" data-en-aria="Next slide">&#10095;</button>
+
+  <div class="scroll-indicator">
+    <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="0" x2="12" y2="26" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M2 20L12 32L22 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ INTRO SPLIT ============ -->
+<section class="intro-diagonal">
+  <div class="intro-grid reveal">
+    <h2 data-bg-html="Архитектура, родена сред Скалистите планини на Северозапада." data-en-html="Architecture born in the Rocky Mountain Northwest.">Архитектура, родена сред Скалистите планини на Северозапада.</h2>
+    <p class="intro-text" data-bg-html='От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.' data-en-html='From mountain to valley, city to plains — we work <em>with the environment</em> to design site-specific solutions that connect people to each other and their natural surroundings.'>От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.</p>
+  </div>
+</section>
+
+<!-- ============ PHILOSOPHY ============ -->
+<section class="philosophy" id="philosophy">
+  <div class="phi-block reveal">
+    <div class="img-side">
+      <img class="ph" src="images/philosophy-1.webp" alt="Архитектурен детайл с естествена светлина" data-bg-alt="Архитектурен детайл с естествена светлина" data-en-alt="Architectural detail with natural light">
+      <span class="stock-tag">Примерна снимка</span>
+    </div>
+    <div class="text-side">
+      <span class="kicker" data-bg-html="Философия" data-en-html="Philosophy">Философия</span>
+      <h3 data-bg-html="С поглед към земята" data-en-html="A view rooted in the land">С поглед към земята</h3>
+      <p data-bg-html="Проектираме отвътре навън — започваме от начина на живот на хората
+        и стигаме до формата на сградата. Всеки материал и всяка линия имат
+        причина да съществуват." data-en-html="We design from the inside out — starting with how people live
+        and arriving at the shape of the building. Every material and every line
+        has a reason to exist.">
+        Проектираме отвътре навън — започваме от начина на живот на хората
+        и стигаме до формата на сградата. Всеки материал и всяка линия имат
+        причина да съществуват.
+      </p>
+      <a href="#" class="link-arrow" data-bg-html="Нашият подход →" data-en-html="Our approach →">Нашият подход →</a>
+    </div>
+  </div>
+
+  <div class="phi-block alt reveal">
+    <div class="img-side">
+      <img class="ph" src="images/process-window-view.webp" alt="Дървена конструкция с изглед към планините" data-bg-alt="Дървена конструкция с изглед към планините" data-en-alt="Timber-framed structure with a mountain view">
+      <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
+    </div>
+    <div class="text-side">
+      <span class="kicker" data-bg-html="Процес" data-en-html="Process">Процес</span>
+      <h3 data-bg-html="Не е магия — а прецизна строителна наука." data-en-html="It's not magic — it's precise building science.">Не е магия — а прецизна строителна наука.</h3>
+      <p data-bg-html="Стремим се към високо качество и висока функционалност във всеки проект — в срок и в бюджет, съобразени с уникалните цели на всеки клиент." data-en-html="We aim for high quality and high performance in every project — on time and on budget, tailored to each client's unique goals.">
+        Стремим се към високо качество и висока функционалност във всеки проект — в срок и в бюджет, съобразени с уникалните цели на всеки клиент.
+      </p>
+      <a href="#projects" class="link-arrow" data-bg-html="Вижте нашите проекти →" data-en-html="View our projects →">Вижте нашите проекти →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker" data-bg-html="Какво правим" data-en-html="What we do">Какво правим</span>
+      <h2 data-bg-html="Услуги и възможности" data-en-html="Services &amp; capabilities">Услуги и възможности</h2>
+      <p data-bg-html="От първата скица до последния детайл — придружаваме всеки проект в неговата цялост." data-en-html="From the first sketch to the final detail — we accompany every project in its entirety.">От първата скица до последния детайл — придружаваме всеки проект в неговата цялост.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="img-side">
+        <img class="ph" src="images/services-1.webp" alt="Архитектурен проект в процес на разработка" data-bg-alt="Архитектурен проект в процес на разработка" data-en-alt="Architectural project in development">
+        <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
+      </div>
+      <div class="services-list">
+        <div class="service-item">
+          <h4 data-bg-html='Архитектурно проектиране <span class="no">01</span>' data-en-html='Architectural design <span class="no">01</span>'>Архитектурно проектиране <span class="no">01</span></h4>
+          <p data-bg-html="Пълен инвестиционен проект — от идейна концепция до работни чертежи и разрешение за строеж." data-en-html="A complete investment project — from initial concept to working drawings and building permit.">Пълен инвестиционен проект — от идейна концепция до работни чертежи и разрешение за строеж.</p>
+        </div>
+        <div class="service-item">
+          <h4 data-bg-html='Интериорен дизайн <span class="no">02</span>' data-en-html='Interior design <span class="no">02</span>'>Интериорен дизайн <span class="no">02</span></h4>
+          <p data-bg-html="Индивидуални решения за жилищни и обществени пространства, съобразени с начина на живот." data-en-html="Individual solutions for residential and public spaces, tailored to your lifestyle.">Индивидуални решения за жилищни и обществени пространства, съобразени с начина на живот.</p>
+        </div>
+        <div class="service-item">
+          <h4 data-bg-html='3D визуализация <span class="no">03</span>' data-en-html='3D visualization <span class="no">03</span>'>3D визуализация <span class="no">03</span></h4>
+          <p data-bg-html="Фотореалистични визуализации, които помагат да видите проекта преди да е построен." data-en-html="Photorealistic renders that let you see the project before it is built.">Фотореалистични визуализации, които помагат да видите проекта преди да е построен.</p>
+        </div>
+        <div class="service-item">
+          <h4 data-bg-html='Авторски надзор <span class="no">04</span>' data-en-html='Site supervision <span class="no">04</span>'>Авторски надзор <span class="no">04</span></h4>
+          <p data-bg-html="Съпровождаме изпълнението на място, за да гарантираме вярност към проекта." data-en-html="We oversee execution on site to ensure fidelity to the project.">Съпровождаме изпълнението на място, за да гарантираме вярност към проекта.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS GALLERY ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker" data-bg-html="Портфолио" data-en-html="Portfolio">Портфолио</span>
+      <h2 data-bg-html="Избрани проекти" data-en-html="Selected projects">Избрани проекти</h2>
+      <p data-bg-html="Разгледайте част от реализираните ни концепции в различни категории." data-en-html="Browse a selection of our completed concepts across different categories.">Разгледайте част от реализираните ни концепции в различни категории.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all" data-bg-html="Всички" data-en-html="All">Всички</button>
+      <button class="filter-btn" data-filter="residential" data-bg-html="Жилищни" data-en-html="Residential">Жилищни</button>
+      <button class="filter-btn" data-filter="public" data-bg-html="Обществени" data-en-html="Public">Обществени</button>
+      <button class="filter-btn" data-filter="interior" data-bg-html="Интериори" data-en-html="Interior">Интериори</button>
+    </div>
+
+    <div class="masonry" id="gallery">
+      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-1.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-2.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-3.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-4.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-5.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-6.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-7.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-8.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-9.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
+        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+    </div>
+
+    <div class="center-btn reveal">
+      <a href="#" class="btn-outline" style="color:var(--charcoal);border-color:var(--charcoal);" data-bg-html="Разгледай всички проекти →" data-en-html="View all projects →">Разгледай всички проекти →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonial reveal" style="padding:0; position:relative;">
+  <img class="ph" src="images/testimonial-1.webp" alt="Реализиран архитектурен проект на студиото" data-bg-alt="Реализиран архитектурен проект на студиото" data-en-alt="A completed project by the studio">
+  <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
+  <div class="testimonial-text">
+    <div class="stars">★★★★★</div>
+    <blockquote data-bg-html="„[ОТЗИВ — кратък цитат от клиент за работата със студиото и крайния резултат.]“" data-en-html="“[REVIEW — a short quote from a client about working with the studio and the final result.]”">„[ОТЗИВ — кратък цитат от клиент за работата със студиото и крайния резултат.]“</blockquote>
+    <div class="author" data-bg-html="— [ИМЕ], клиент" data-en-html="— [NAME], client">— [ИМЕ], клиент</div>
+  </div>
+</section>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer id="contact">
+  <div class="footer-cta reveal">
+    <h2 data-bg-html='Нека работим <span class="arrow-inline">заедно →</span>' data-en-html='Let’s work <span class="arrow-inline">together →</span>'>Нека работим <span class="arrow-inline">заедно →</span></h2>
+  </div>
+
+  <div class="wrap">
+    <div class="footer-main reveal">
+      <div class="footer-contact">
+        <h3 data-bg-html="Контакти" data-en-html="Contact">Контакти</h3>
+        <div class="contact-line" data-bg-html='<strong>Имейл</strong>
+          [ИМЕЙЛ]' data-en-html='<strong>Email</strong>
+          [EMAIL]'>
+          <strong>Имейл</strong>
+          [ИМЕЙЛ]
+        </div>
+        <div class="contact-line" data-bg-html='<strong>Телефон</strong>
+          [ТЕЛЕФОН]' data-en-html='<strong>Phone</strong>
+          [PHONE]'>
+          <strong>Телефон</strong>
+          [ТЕЛЕФОН]
+        </div>
+        <div class="contact-line" data-bg-html='<strong>Адрес</strong>
+          [АДРЕС]' data-en-html='<strong>Address</strong>
+          [ADDRESS]'>
+          <strong>Адрес</strong>
+          [АДРЕС]
+        </div>
+        <div class="contact-line" data-bg-html='<strong>Работно време</strong>
+          Пон–Пет, 09:00–18:00' data-en-html='<strong>Working hours</strong>
+          Mon–Fri, 9:00 AM–6:00 PM'>
+          <strong>Работно време</strong>
+          Пон–Пет, 09:00–18:00
+        </div>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Houzz">HZ</a>
+        </div>
+      </div>
+
+      <div class="footer-form">
+        <h3 data-bg-html="Изпратете запитване" data-en-html="Send an inquiry">Изпратете запитване</h3>
+        <form id="contactForm">
+          <div>
+            <label for="name" data-bg-html="Име" data-en-html="Name">Име</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div>
+            <label for="email" data-bg-html="Имейл" data-en-html="Email">Имейл</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div>
+            <label for="message" data-bg-html="Съобщение" data-en-html="Message">Съобщение</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" data-bg-html="Изпрати" data-en-html="Send">Изпрати</button>
+          <p class="form-status" data-bg-html="Благодарим ви! Съобщението е изпратено успешно." data-en-html="Thank you! Your message has been sent successfully."></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom" data-bg-html="© 2026 [ИМЕ НА СТУДИО]. Всички права запазени." data-en-html="© 2026 [STUDIO NAME]. All rights reserved.">
+    © 2026 [ИМЕ НА СТУДИО]. Всички права запазени.
+  </div>
+</footer>
+
+<script>
+  // Hero carousel
+  const heroSlides = document.querySelectorAll('.hero-slide-img');
+  const heroTextMasks = document.querySelectorAll('.hero-text-mask');
+  let heroIndex = 0;
+  let heroTimer;
+
+  function showHeroSlide(i) {
+    heroSlides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    heroTextMasks.forEach((m, idx) => {
+      if (idx === heroIndex && idx !== i) {
+        m.classList.remove('active');
+        m.classList.add('exiting');
+        setTimeout(() => m.classList.remove('exiting'), 600);
+      } else if (idx === i) {
+        m.classList.remove('exiting');
+        m.classList.add('active');
+      } else {
+        m.classList.remove('active', 'exiting');
+      }
+    });
+    heroIndex = i;
+  }
+  function nextHero() { showHeroSlide((heroIndex + 1) % heroSlides.length); }
+  function prevHero() { showHeroSlide((heroIndex - 1 + heroSlides.length) % heroSlides.length); }
+  function resetHeroTimer() {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(nextHero, 6000);
+  }
+  document.querySelector('.hero-arrow.next').addEventListener('click', () => { nextHero(); resetHeroTimer(); });
+  document.querySelector('.hero-arrow.prev').addEventListener('click', () => { prevHero(); resetHeroTimer(); });
+  resetHeroTimer();
+
+  // Header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Language switch
+  const TITLES = {
+    bg: '[ИМЕ НА СТУДИО] — Архитектурно студио',
+    en: '[STUDIO NAME] — Architecture Studio'
+  };
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-' + lang + '-html]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + lang + '-html');
+    });
+    document.querySelectorAll('[data-' + lang + '-aria]').forEach(el => {
+      el.setAttribute('aria-label', el.getAttribute('data-' + lang + '-aria'));
+    });
+    document.querySelectorAll('[data-' + lang + '-alt]').forEach(el => {
+      el.setAttribute('alt', el.getAttribute('data-' + lang + '-alt'));
+    });
+    document.title = TITLES[lang];
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    localStorage.setItem('siteLang', lang);
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+  applyLang(localStorage.getItem('siteLang') === 'en' ? 'en' : 'bg');
+
+  // Mobile hamburger menu
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Contact form feedback
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = contactForm.querySelector('.form-status');
+    status.classList.add('visible');
+    contactForm.reset();
+  });
+
+  // Project filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#gallery .card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.add('show');
+        } else {
+          card.classList.remove('show');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
