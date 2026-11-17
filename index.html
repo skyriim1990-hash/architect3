@@ -501,10 +501,10 @@
     gap:50px;
     align-items:start;
   }
-  .intro-grid h2{
+  .intro-grid h3{
     font-family:var(--sans);
     font-weight:300;
-    font-size:clamp(36px,4.8vw,58px);
+    font-size:clamp(28px,3.6vw,46px);
     line-height:1.25;
     letter-spacing:0;
     color:var(--terracotta);
@@ -519,18 +519,7 @@
     .intro-grid{grid-template-columns:1fr;gap:28px;}
   }
   #about{scroll-margin-top:-20px;}
-  .about-kicker{
-    width:calc(100% - 80px);
-    max-width:calc(var(--maxw) - 80px);
-    margin:0 auto 22px;
-  }
-  .about-kicker .kicker{
-    display:block;
-    font-size:12px;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    color:var(--terracotta);
-  }
+  #about .section-head{margin-bottom:56px;}
   .intro-text-col{display:flex;flex-direction:column;gap:20px;}
   .intro-text-2{font-size:17px;color:var(--text-muted);}
   .about-facts{
@@ -1230,11 +1219,12 @@
 
 <!-- ============ INTRO SPLIT ============ -->
 <section class="intro-diagonal" id="about">
-  <div class="about-kicker reveal">
-    <span class="kicker" data-bg-html="За нас" data-en-html="About us">За нас</span>
+  <div class="section-head reveal">
+    <span class="kicker" data-bg-html="Кои сме ние" data-en-html="Who we are">Кои сме ние</span>
+    <h2 data-bg-html="За нас" data-en-html="About us">За нас</h2>
   </div>
   <div class="intro-grid reveal">
-    <h2 data-bg-html="Архитектура, родена сред Скалистите планини на Северозапада." data-en-html="Architecture born in the Rocky Mountain Northwest.">Архитектура, родена сред Скалистите планини на Северозапада.</h2>
+    <h3 data-bg-html="Архитектура, родена сред Скалистите планини на Северозапада." data-en-html="Architecture born in the Rocky Mountain Northwest.">Архитектура, родена сред Скалистите планини на Северозапада.</h3>
     <div class="intro-text-col">
     <p class="intro-text" data-bg-html='От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.' data-en-html='From mountain to valley, city to plains — we work <em>with the environment</em> to design site-specific solutions that connect people to each other and their natural surroundings.'>От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.</p>
     <p class="intro-text intro-text-2" data-bg-html="LUMA е основано през 2014 г. от архитекти, които вярват, че всяка сграда започва от мястото си. Днес студиото проектира жилищни и обществени сгради и интериори — от първата скица до авторския надзор на строежа." data-en-html="LUMA was founded in 2014 by architects who believe every building begins with its place. Today the studio designs residential and public buildings and interiors — from the first sketch to on-site supervision.">LUMA е основано през 2014 г. от архитекти, които вярват, че всяка сграда започва от мястото си. Днес студиото проектира жилищни и обществени сгради и интериори — от първата скица до авторския надзор на строежа.</p>
