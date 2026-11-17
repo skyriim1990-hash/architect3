@@ -281,6 +281,8 @@
     white-space:nowrap;
   }
   header.scrolled .logo{color:var(--text-dark);}
+  a.logo{cursor:pointer;}
+  a.logo:focus-visible{outline:2px solid currentColor;outline-offset:6px;}
   .btn-outline{
     display:inline-block;
     padding:11px 26px;
@@ -1124,7 +1126,7 @@
 
 <header id="siteHeader">
   <div class="wrap">
-    <div class="logo" data-bg-html="LUMA Architecture" data-en-html="LUMA Architecture">LUMA Architecture</div>
+    <a class="logo" id="logoHome" href="./" data-bg-html="LUMA Architecture" data-en-html="LUMA Architecture">LUMA Architecture</a>
     <div class="nav-group">
       <nav class="nav-right-links">
         <a href="#projects" data-bg-html="Проекти" data-en-html="Projects">Проекти</a>
@@ -1418,6 +1420,21 @@
 </footer>
 
 <script>
+  // Логото = бутон „начало“: презарежда страницата и я връща най-горе
+  try {
+    if (sessionStorage.getItem('lumaGoTop')) {
+      sessionStorage.removeItem('lumaGoTop');
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+    }
+  } catch (e) {}
+  document.getElementById('logoHome').addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // нов таб — оставяме на браузъра
+    e.preventDefault();
+    try { sessionStorage.setItem('lumaGoTop', '1'); } catch (err) {}
+    window.location.assign(window.location.pathname);
+  });
+
   // Hero carousel
   const heroSlides = document.querySelectorAll('.hero-slide-img');
   const heroTextMasks = document.querySelectorAll('.hero-text-mask');
