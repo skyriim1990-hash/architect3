@@ -518,6 +518,35 @@
   @media (max-width:860px){
     .intro-grid{grid-template-columns:1fr;gap:28px;}
   }
+  #about{scroll-margin-top:-20px;}
+  .about-facts{
+    /* същата ширина и ляв ръб като заглавието над него (intro-grid има по 40px отстъп) */
+    width:calc(100% - 80px);
+    max-width:calc(var(--maxw) - 80px);
+    margin:72px auto 0;
+    padding:48px 0 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    border-top:1px solid var(--line);
+  }
+  .fact{display:flex;flex-direction:column;gap:8px;}
+  .fact-num{
+    font-family:var(--serif);
+    font-size:clamp(40px,5vw,64px);
+    line-height:1;
+    color:var(--terracotta);
+  }
+  .fact-label{
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+  @media (max-width:560px){
+    .about-facts{gap:16px;padding-top:36px;margin-top:48px;}
+    .fact-label{font-size:11px;letter-spacing:1px;}
+  }
 
   /* ============ SECTION HEADINGS ============ */
   .section-head{
@@ -1093,7 +1122,7 @@
       <nav class="nav-right-links">
         <a href="#projects" data-bg-html="Проекти" data-en-html="Projects">Проекти</a>
         <a href="#services" data-bg-html="Услуги" data-en-html="Services">Услуги</a>
-        <a href="#philosophy" data-bg-html="За нас" data-en-html="About">За нас</a>
+        <a href="#about" data-bg-html="За нас" data-en-html="About">За нас</a>
         <a href="#contact" data-bg-html="Контакти" data-en-html="Contact">Контакти</a>
       </nav>
       <div class="lang-switch">
@@ -1112,7 +1141,7 @@
   <nav class="mobile-nav-links">
     <a href="#projects" data-bg-html="Проекти" data-en-html="Projects">Проекти</a>
     <a href="#services" data-bg-html="Услуги" data-en-html="Services">Услуги</a>
-    <a href="#philosophy" data-bg-html="За нас" data-en-html="About">За нас</a>
+    <a href="#about" data-bg-html="За нас" data-en-html="About">За нас</a>
     <a href="#contact" data-bg-html="Контакти" data-en-html="Contact">Контакти</a>
   </nav>
   <div class="lang-switch mobile-lang-switch">
@@ -1186,10 +1215,24 @@
 </section>
 
 <!-- ============ INTRO SPLIT ============ -->
-<section class="intro-diagonal">
+<section class="intro-diagonal" id="about">
   <div class="intro-grid reveal">
     <h2 data-bg-html="Архитектура, родена сред Скалистите планини на Северозапада." data-en-html="Architecture born in the Rocky Mountain Northwest.">Архитектура, родена сред Скалистите планини на Северозапада.</h2>
     <p class="intro-text" data-bg-html='От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.' data-en-html='From mountain to valley, city to plains — we work <em>with the environment</em> to design site-specific solutions that connect people to each other and their natural surroundings.'>От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.</p>
+  </div>
+  <div class="about-facts reveal">
+    <div class="fact">
+      <span class="fact-num">12</span>
+      <span class="fact-label" data-bg-html="години опит" data-en-html="years of experience">години опит</span>
+    </div>
+    <div class="fact">
+      <span class="fact-num">85+</span>
+      <span class="fact-label" data-bg-html="реализирани проекта" data-en-html="completed projects">реализирани проекта</span>
+    </div>
+    <div class="fact">
+      <span class="fact-num">6</span>
+      <span class="fact-label" data-bg-html="награди и номинации" data-en-html="awards &amp; nominations">награди и номинации</span>
+    </div>
   </div>
 </section>
 
