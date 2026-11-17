@@ -519,6 +519,20 @@
     .intro-grid{grid-template-columns:1fr;gap:28px;}
   }
   #about{scroll-margin-top:-20px;}
+  .about-kicker{
+    width:calc(100% - 80px);
+    max-width:calc(var(--maxw) - 80px);
+    margin:0 auto 22px;
+  }
+  .about-kicker .kicker{
+    display:block;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--terracotta);
+  }
+  .intro-text-col{display:flex;flex-direction:column;gap:20px;}
+  .intro-text-2{font-size:17px;color:var(--text-muted);}
   .about-facts{
     /* същата ширина и ляв ръб като заглавието над него (intro-grid има по 40px отстъп) */
     width:calc(100% - 80px);
@@ -1216,9 +1230,15 @@
 
 <!-- ============ INTRO SPLIT ============ -->
 <section class="intro-diagonal" id="about">
+  <div class="about-kicker reveal">
+    <span class="kicker" data-bg-html="За нас" data-en-html="About us">За нас</span>
+  </div>
   <div class="intro-grid reveal">
     <h2 data-bg-html="Архитектура, родена сред Скалистите планини на Северозапада." data-en-html="Architecture born in the Rocky Mountain Northwest.">Архитектура, родена сред Скалистите планини на Северозапада.</h2>
+    <div class="intro-text-col">
     <p class="intro-text" data-bg-html='От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.' data-en-html='From mountain to valley, city to plains — we work <em>with the environment</em> to design site-specific solutions that connect people to each other and their natural surroundings.'>От планината до долината, от града до равнините — работим <em>в синхрон с природата</em>, за да създаваме решения, съобразени с конкретното място, които свързват хората един с друг и с естествената им среда.</p>
+    <p class="intro-text intro-text-2" data-bg-html="LUMA е основано през 2014 г. от архитекти, които вярват, че всяка сграда започва от мястото си. Днес студиото проектира жилищни и обществени сгради и интериори — от първата скица до авторския надзор на строежа." data-en-html="LUMA was founded in 2014 by architects who believe every building begins with its place. Today the studio designs residential and public buildings and interiors — from the first sketch to on-site supervision.">LUMA е основано през 2014 г. от архитекти, които вярват, че всяка сграда започва от мястото си. Днес студиото проектира жилищни и обществени сгради и интериори — от първата скица до авторския надзор на строежа.</p>
+    </div>
   </div>
   <div class="about-facts reveal">
     <div class="fact">
