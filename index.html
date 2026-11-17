@@ -829,7 +829,8 @@
 
   .footer-main{
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:minmax(0,640px);
+    justify-content:center;
     gap:80px;
     padding-bottom:80px;
     border-top:1px solid rgba(244,241,234,0.12);
@@ -1332,39 +1333,6 @@
 
   <div class="wrap">
     <div class="footer-main reveal">
-      <div class="footer-contact">
-        <h3 data-bg-html="Контакти" data-en-html="Contact">Контакти</h3>
-        <div class="contact-line" data-bg-html='<strong>Имейл</strong>
-          info@luma-architecture.bg' data-en-html='<strong>Email</strong>
-          info@luma-architecture.bg'>
-          <strong>Имейл</strong>
-          info@luma-architecture.bg
-        </div>
-        <div class="contact-line" data-bg-html='<strong>Телефон</strong>
-          +359 2 981 47 23' data-en-html='<strong>Phone</strong>
-          +359 2 981 47 23'>
-          <strong>Телефон</strong>
-          +359 2 981 47 23
-        </div>
-        <div class="contact-line" data-bg-html='<strong>Адрес</strong>
-          бул. „Витоша“ 89, София' data-en-html='<strong>Address</strong>
-          89 Vitosha Blvd, Sofia'>
-          <strong>Адрес</strong>
-          бул. „Витоша“ 89, София
-        </div>
-        <div class="contact-line" data-bg-html='<strong>Работно време</strong>
-          Пон–Пет, 09:00–18:00' data-en-html='<strong>Working hours</strong>
-          Mon–Fri, 9:00 AM–6:00 PM'>
-          <strong>Работно време</strong>
-          Пон–Пет, 09:00–18:00
-        </div>
-        <div class="social-icons">
-          <a aria-label="Instagram">IG</a>
-          <a aria-label="Facebook">FB</a>
-          <a aria-label="Houzz">HZ</a>
-        </div>
-      </div>
-
       <div class="footer-form">
         <h3 data-bg-html="Изпратете запитване" data-en-html="Send an inquiry">Изпратете запитване</h3>
         <form id="contactForm">
