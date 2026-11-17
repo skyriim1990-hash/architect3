@@ -249,13 +249,20 @@
     letter-spacing:1px;
     color:var(--text-light);
   }
+  /* display:flex е нужно, защото .lang-switch се скрива на телефон, а това е същият елемент */
   .mobile-lang-switch{
-    gap:14px;
+    display:flex;
+    align-items:center;
+    gap:6px;
   }
   .mobile-lang-switch .lang-btn{
     color:var(--text-light);
     opacity:0.6;
-    font-size:14px;
+    font-size:15px;
+    letter-spacing:1.5px;
+    min-width:44px;
+    min-height:44px;
+    padding:0 8px;
   }
   .mobile-lang-switch .lang-btn.active{opacity:1;}
   .mobile-lang-switch .lang-sep{color:var(--text-light);opacity:0.4;}
