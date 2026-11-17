@@ -382,10 +382,10 @@
     transform:translateX(-110%);
     font-family:'Montserrat', var(--sans);
     font-weight:300;
-    font-size:clamp(38px,6.8vw,92px);
+    font-size:clamp(22px,6.8vw,92px);
     text-shadow:0 2px 22px rgba(0,0,0,0.35);
     line-height:1.3;
-    letter-spacing:6px;
+    letter-spacing:0.065em;
     text-transform:uppercase;
     color:var(--text-light);
     white-space:nowrap;
@@ -431,7 +431,7 @@
   }
   @media (max-width:700px){
     .hero-line-mask span{
-      letter-spacing:3px;
+      letter-spacing:0.06em;
       white-space:normal;
     }
     .hero-text-mask{
@@ -656,9 +656,13 @@
     align-items:center;
   }
   .services-grid .img-side{position:relative;}
+  .services-grid .img-side{overflow:hidden;}
   .services-grid .ph{
     width:100%;
-    aspect-ratio:4/5;
+    aspect-ratio:1/1;
+    /* Леко приближаване от долу: горната част със стороннo лого остава извън кадъра */
+    transform:scale(1.3);
+    transform-origin:50% 100%;
   }
   .service-item{
     padding:26px 0;
@@ -926,6 +930,8 @@
     color:var(--wood-light);
   }
   .form-status.visible{display:block;}
+  .footer-form button:disabled{opacity:0.6;cursor:default;}
+  .footer-form button:disabled:hover{background:transparent;color:var(--text-light);}
 
   .footer-bottom{
     border-top:1px solid rgba(244,241,234,0.12);
@@ -939,11 +945,12 @@
   /* ============ RESPONSIVE ============ */
   @media (max-width:960px){
     .nav-right-links{display:none;}
-    .phi-block, .phi-block.alt{grid-template-columns:1fr;}
-    .phi-block .img-side{order:1 !important;}
-    .phi-block .text-side{order:2 !important;padding:60px 36px;}
-    .phi-block .img-side .ph{min-height:340px;}
-    .services-grid{grid-template-columns:1fr;}
+    .phi-block, .phi-block.alt{grid-template-columns:minmax(0,1fr);}
+    .phi-block .img-side{order:1 !important;aspect-ratio:auto;min-width:0;}
+    .phi-block .text-side{order:2 !important;padding:60px 36px;min-width:0;}
+    .phi-block .img-side .ph{height:auto;min-height:clamp(240px,62vw,420px);}
+    .services-grid{grid-template-columns:minmax(0,1fr);}
+    .services-grid .ph{aspect-ratio:4/3;}
     .masonry{column-count:2;}
     .testimonial{grid-template-columns:1fr;}
     .testimonial-text{padding:60px 36px;}
@@ -952,6 +959,127 @@
   }
   @media (max-width:560px){
     .masonry{column-count:1;}
+  }
+  /* Телефони: логото се смалява, за да остане място за бутона на менюто */
+  @media (max-width:700px){
+    .logo{font-size:clamp(14px,4.4vw,22px);letter-spacing:0.18em;min-width:0;}
+    header .wrap{gap:12px;}
+    section{padding:72px 0;}
+    .section-head{margin-bottom:40px;}
+    .hero-arrow{display:none;}
+    .center-btn{margin-top:40px;}
+  }
+  /* Галерия на телефон: еднакви, по-ниски снимки вместо дълги колони */
+  @media (max-width:560px){
+    .card:nth-child(n) .ph{height:auto;aspect-ratio:5/4;}
+    .filters{gap:10px;margin-bottom:36px;}
+  }
+  .arrow-inline{white-space:nowrap;}
+  /* Бележките „Примерна снимка“ са скрити, за да изглежда сайтът като истински.
+     За да се върнат, махни реда по-долу. */
+  .stock-tag{display:none;}
+
+  /* Устройства без мишка: имената на проектите се виждат винаги */
+  @media (hover:none){
+    .card-overlay{opacity:1;transform:none;}
+    .card:hover .ph{transform:none;}
+  }
+  .card:focus-visible{outline:2px solid var(--wood-light);outline-offset:3px;}
+
+  /* Индикатори на каруселa */
+  .hero-dots{
+    position:absolute;
+    left:50%;
+    bottom:96px;
+    transform:translateX(-50%);
+    display:flex;
+    gap:6px;
+    z-index:3;
+  }
+  .hero-dot{
+    width:34px;height:44px;
+    background:transparent;
+    border:none;
+    padding:0;
+    cursor:pointer;
+    position:relative;
+  }
+  .hero-dot::before{
+    content:"";
+    position:absolute;
+    left:4px;right:4px;top:50%;
+    height:2px;
+    margin-top:-1px;
+    background:rgba(244,241,234,0.45);
+    transition:background 0.4s ease;
+  }
+  .hero-dot.active::before{background:#f4f1ea;}
+
+  /* Lightbox за проектите */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:300;
+    background:rgba(20,20,18,0.94);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:56px 16px 24px;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.3s ease, visibility 0.3s;
+  }
+  .lightbox.open{opacity:1;visibility:visible;}
+  .lightbox-figure{margin:0;display:flex;flex-direction:column;align-items:center;max-width:100%;}
+  .lightbox-img{
+    max-width:min(92vw,1100px);
+    max-height:calc(100vh - 190px);
+    max-height:calc(100dvh - 190px);
+    width:auto;height:auto;
+    object-fit:contain;
+    border-radius:3px;
+    background:#2a2b28;
+  }
+  .lightbox-caption{margin-top:18px;text-align:center;color:var(--text-light);}
+  .lightbox-caption .cat{
+    display:block;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--wood-light);
+    margin-bottom:6px;
+  }
+  .lightbox-caption .name{font-family:var(--serif);font-size:22px;}
+  .lightbox-count{margin-top:10px;font-size:12px;letter-spacing:2px;color:rgba(244,241,234,0.55);}
+  .lightbox-btn{
+    position:absolute;
+    width:48px;height:48px;
+    background:transparent;
+    border:1px solid rgba(244,241,234,0.3);
+    border-radius:50%;
+    color:var(--text-light);
+    font-size:20px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  .lightbox-btn:hover{background:var(--text-light);color:var(--charcoal-deep);}
+  .lightbox-close{top:12px;right:12px;}
+  .lightbox-prev{left:12px;top:50%;margin-top:-24px;}
+  .lightbox-next{right:12px;top:50%;margin-top:-24px;}
+  @media (max-width:700px){
+    .lightbox-prev,.lightbox-next{top:auto;bottom:18px;margin-top:0;}
+    .lightbox-prev{left:16px;}
+    .lightbox-next{right:16px;}
+    .lightbox-img{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-slide-img.active{animation:none;}
+    .scroll-indicator svg{animation:none;}
+    html{scroll-behavior:auto;}
+    .reveal{transition:none;}
   }
 </style>
 </head>
@@ -1253,14 +1381,14 @@
             <textarea id="message" name="message" required></textarea>
           </div>
           <button type="submit" data-bg-html="Изпрати" data-en-html="Send">Изпрати</button>
-          <p class="form-status" data-bg-html="Благодарим ви! Съобщението е изпратено успешно." data-en-html="Thank you! Your message has been sent successfully."></p>
+          <p class="form-status" role="status" aria-live="polite" data-bg-html="Благодарим ви! Съобщението е изпратено успешно." data-en-html="Thank you! Your message has been sent successfully."></p>
         </form>
       </div>
     </div>
   </div>
 
-  <div class="footer-bottom" data-bg-html="© 2026 LUMA Architecture. Всички права запазени." data-en-html="© 2026 LUMA Architecture. All rights reserved.">
-    © 2026 LUMA Architecture. Всички права запазени.
+  <div class="footer-bottom" data-bg-html="© 2026 LUMA Architecture. Всички права запазени. Фиктивно студио — демо проект." data-en-html="© 2026 LUMA Architecture. All rights reserved. Fictional studio — demo project.">
+    © 2026 LUMA Architecture. Всички права запазени. Фиктивно студио — демо проект.
   </div>
 </footer>
 
@@ -1286,6 +1414,7 @@
       }
     });
     heroIndex = i;
+    if (typeof updateHeroDots === 'function') updateHeroDots(i);
   }
   function nextHero() { showHeroSlide((heroIndex + 1) % heroSlides.length); }
   function prevHero() { showHeroSlide((heroIndex - 1 + heroSlides.length) % heroSlides.length); }
@@ -1296,6 +1425,36 @@
   document.querySelector('.hero-arrow.next').addEventListener('click', () => { nextHero(); resetHeroTimer(); });
   document.querySelector('.hero-arrow.prev').addEventListener('click', () => { prevHero(); resetHeroTimer(); });
   resetHeroTimer();
+
+  // Индикатори и плъзгане с пръст на каруселa
+  const heroEl = document.getElementById('heroCarousel');
+  const heroDotsWrap = document.createElement('div');
+  heroDotsWrap.className = 'hero-dots';
+  heroSlides.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'hero-dot' + (idx === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Slide ' : 'Слайд ') + (idx + 1));
+    dot.addEventListener('click', () => { showHeroSlide(idx); resetHeroTimer(); });
+    heroDotsWrap.appendChild(dot);
+  });
+  heroEl.appendChild(heroDotsWrap);
+  function updateHeroDots(i) {
+    heroDotsWrap.querySelectorAll('.hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
+  let touchX = 0, touchY = 0;
+  heroEl.addEventListener('touchstart', (e) => {
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  heroEl.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) nextHero(); else prevHero();
+      resetHeroTimer();
+    }
+  }, { passive: true });
 
   // Header background on scroll
   const header = document.getElementById('siteHeader');
@@ -1382,8 +1541,18 @@
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const status = contactForm.querySelector('.form-status');
-    status.classList.add('visible');
-    contactForm.reset();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    status.classList.remove('visible');
+    btn.disabled = true;
+    btn.textContent = document.documentElement.lang === 'en' ? 'Sending…' : 'Изпращане…';
+    // Фиктивен сайт: няма сървър, затова изпращането е само симулация.
+    setTimeout(() => {
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'bg';
+      btn.disabled = false;
+      btn.innerHTML = btn.getAttribute('data-' + lang + '-html');
+      status.classList.add('visible');
+      contactForm.reset();
+    }, 900);
   });
 
   // Project filters + "view all" expand
@@ -1437,6 +1606,91 @@
   });
 
   renderGallery();
+
+  // Lightbox за проектите
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML =
+    '<button type="button" class="lightbox-btn lightbox-close">&#10005;</button>' +
+    '<button type="button" class="lightbox-btn lightbox-prev">&#10094;</button>' +
+    '<button type="button" class="lightbox-btn lightbox-next">&#10095;</button>' +
+    '<figure class="lightbox-figure"><img class="lightbox-img" alt="">' +
+    '<figcaption class="lightbox-caption"><span class="cat"></span><span class="name"></span></figcaption>' +
+    '<div class="lightbox-count"></div></figure>';
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('.lightbox-img');
+  const lbCat = lb.querySelector('.cat');
+  const lbName = lb.querySelector('.name');
+  const lbCount = lb.querySelector('.lightbox-count');
+  const lbClose = lb.querySelector('.lightbox-close');
+  let lbList = [];
+  let lbIndex = 0;
+  let lbReturnFocus = null;
+
+  function lbLabels() {
+    const en = document.documentElement.lang === 'en';
+    lbClose.setAttribute('aria-label', en ? 'Close' : 'Затвори');
+    lb.querySelector('.lightbox-prev').setAttribute('aria-label', en ? 'Previous project' : 'Предишен проект');
+    lb.querySelector('.lightbox-next').setAttribute('aria-label', en ? 'Next project' : 'Следващ проект');
+  }
+  function lbShow(i) {
+    lbIndex = (i + lbList.length) % lbList.length;
+    const card = lbList[lbIndex];
+    const img = card.querySelector('img');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbCat.textContent = card.querySelector('.cat').textContent;
+    lbName.textContent = card.querySelector('.name').textContent;
+    lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+    lb.setAttribute('aria-label', lbName.textContent);
+  }
+  function lbOpen(card) {
+    lbList = cards.filter(c => c.classList.contains('show'));
+    lbReturnFocus = card;
+    lbLabels();
+    lbShow(lbList.indexOf(card));
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function lbHide() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lbReturnFocus) lbReturnFocus.focus();
+  }
+  cards.forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('click', () => lbOpen(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(card); }
+    });
+  });
+  lbClose.addEventListener('click', lbHide);
+  lb.querySelector('.lightbox-prev').addEventListener('click', () => lbShow(lbIndex - 1));
+  lb.querySelector('.lightbox-next').addEventListener('click', () => lbShow(lbIndex + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lbHide(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lbHide();
+    else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+    else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+    else if (e.key === 'Tab') {
+      // фокусът остава вътре в лайтбокса
+      const btns = Array.from(lb.querySelectorAll('button'));
+      const first = btns[0], last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  let lbTouchX = 0;
+  lb.addEventListener('touchstart', (e) => { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 </script>
 
 </body>
