@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[ИМЕ НА СТУДИО] — Архитектурно студио</title>
+<title>LUMA Architecture — Архитектурно студио</title>
+<meta name="description" id="metaDesc" content="LUMA Architecture — архитектурно студио: архитектурно проектиране, интериорен дизайн, 3D визуализации и авторски надзор." data-bg-content="LUMA Architecture — архитектурно студио: архитектурно проектиране, интериорен дизайн, 3D визуализации и авторски надзор." data-en-content="LUMA Architecture — architecture studio: architectural design, interior design, 3D visualization and construction supervision.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231c1d1b'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf7f2'%3EL%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="LUMA Architecture — Архитектурно студио">
+<meta property="og:description" id="ogDesc" content="LUMA Architecture — архитектурно студио: архитектурно проектиране, интериорен дизайн, 3D визуализации и авторски надзор.">
+<meta property="og:locale" content="bg_BG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&family=Domine:wght@400;500&display=swap" rel="stylesheet">
@@ -90,7 +96,7 @@
     z-index:2;
     background:rgba(20,20,18,0.6);
     color:#f4f1ea;
-    font-size:10px;
+    font-size:11px;
     letter-spacing:1px;
     text-transform:uppercase;
     padding:5px 10px;
@@ -178,13 +184,14 @@
     flex-direction:column;
     justify-content:center;
     gap:5px;
-    width:32px;
-    height:24px;
+    width:44px;
+    height:44px;
     flex-shrink:0;
     background:transparent;
     border:none;
     cursor:pointer;
-    padding:0;
+    padding:0 6px;
+    box-sizing:border-box;
   }
   .hamburger span{
     display:block;
@@ -336,7 +343,7 @@
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(to top, rgba(20,20,18,0.55) 0%, rgba(20,20,18,0.1) 45%, rgba(20,20,18,0.4) 100%);
+    background:linear-gradient(to top, rgba(20,20,18,0.55) 0%, rgba(20,20,18,0.32) 40%, rgba(20,20,18,0.32) 62%, rgba(20,20,18,0.45) 100%);
     z-index:1;
   }
   .hero-text-wrap{
@@ -376,6 +383,7 @@
     font-family:'Montserrat', var(--sans);
     font-weight:300;
     font-size:clamp(38px,6.8vw,92px);
+    text-shadow:0 2px 22px rgba(0,0,0,0.35);
     line-height:1.3;
     letter-spacing:6px;
     text-transform:uppercase;
@@ -441,6 +449,8 @@
     font-size:26px;
     line-height:1;
     padding:22px 18px;
+    min-width:44px;
+    min-height:44px;
     cursor:pointer;
     opacity:0.75;
     transition:opacity 0.3s ease;
@@ -449,7 +459,7 @@
   .hero-arrow.prev{left:6px;}
   .hero-arrow.next{right:6px;}
   @media (max-width:700px){
-    .hero-arrow{font-size:20px; padding:14px 10px;}
+    .hero-arrow{font-size:20px; padding:14px 10px; min-width:44px; min-height:48px;}
   }
   .scroll-indicator{
     position:absolute;
@@ -629,8 +639,10 @@
     border-bottom:1px solid rgba(244,241,234,0.4);
     padding-bottom:6px;
     width:fit-content;
+    position:relative;
     transition:border-color 0.3s ease, gap 0.3s ease;
   }
+  .link-arrow::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px;}
   .link-arrow:hover{
     gap:16px;
     border-color:var(--text-light);
@@ -681,6 +693,7 @@
     margin-bottom:56px;
   }
   .filter-btn{
+    min-height:44px;
     padding:10px 22px;
     border:1px solid var(--line);
     border-radius:var(--radius);
@@ -736,7 +749,7 @@
   }
   .card:hover .card-overlay{opacity:1;transform:translateY(0);}
   .card-overlay .cat{
-    font-size:11px;
+    font-size:12px;
     letter-spacing:1.5px;
     text-transform:uppercase;
     color:var(--wood-light);
@@ -876,7 +889,7 @@
     background:transparent;
     border:none;
     border-bottom:1px solid rgba(244,241,234,0.3);
-    padding:10px 0;
+    padding:13px 0;
     color:var(--text-light);
     font-size:15px;
     font-family:var(--sans);
@@ -946,7 +959,7 @@
 
 <header id="siteHeader">
   <div class="wrap">
-    <div class="logo" data-bg-html="[ИМЕ НА СТУДИО]" data-en-html="[STUDIO NAME]">[ИМЕ НА СТУДИО]</div>
+    <div class="logo" data-bg-html="LUMA Architecture" data-en-html="LUMA Architecture">LUMA Architecture</div>
     <div class="nav-group">
       <nav class="nav-right-links">
         <a href="#projects" data-bg-html="Проекти" data-en-html="Projects">Проекти</a>
@@ -1011,24 +1024,24 @@
       </h1>
     </div>
     <div class="hero-text-mask">
-      <h1 class="hero-slide-text"
+      <div class="hero-slide-text"
         data-bg-html='<span class="hero-line-mask"><span>Дизайн</span></span>
         <span class="hero-line-mask"><span>отвъд времето</span></span>'
         data-en-html='<span class="hero-line-mask"><span>Design</span></span>
         <span class="hero-line-mask"><span>beyond time</span></span>'>
         <span class="hero-line-mask"><span>Дизайн</span></span>
         <span class="hero-line-mask"><span>отвъд времето</span></span>
-      </h1>
+      </div>
     </div>
     <div class="hero-text-mask">
-      <h1 class="hero-slide-text"
+      <div class="hero-slide-text"
         data-bg-html='<span class="hero-line-mask"><span>Не просто сгради.</span></span>
         <span class="hero-line-mask from-right"><span>Преживявания.</span></span>'
         data-en-html='<span class="hero-line-mask"><span>Not just buildings.</span></span>
         <span class="hero-line-mask from-right"><span>Experiences.</span></span>'>
         <span class="hero-line-mask"><span>Не просто сгради.</span></span>
         <span class="hero-line-mask from-right"><span>Преживявания.</span></span>
-      </h1>
+      </div>
     </div>
   </div>
 
@@ -1056,7 +1069,7 @@
   <div class="phi-block reveal">
     <div class="img-side">
       <img class="ph" src="images/philosophy-1.webp" alt="Архитектурен детайл с естествена светлина" data-bg-alt="Архитектурен детайл с естествена светлина" data-en-alt="Architectural detail with natural light">
-      <span class="stock-tag">Примерна снимка</span>
+      <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
     </div>
     <div class="text-side">
       <span class="kicker" data-bg-html="Философия" data-en-html="Philosophy">Философия</span>
@@ -1070,11 +1083,11 @@
         и стигаме до формата на сградата. Всеки материал и всяка линия имат
         причина да съществуват.
       </p>
-      <a href="#" class="link-arrow" data-bg-html="Нашият подход →" data-en-html="Our approach →">Нашият подход →</a>
+      <a href="#process" class="link-arrow" data-bg-html="Нашият подход →" data-en-html="Our approach →">Нашият подход →</a>
     </div>
   </div>
 
-  <div class="phi-block alt reveal">
+  <div class="phi-block alt reveal" id="process">
     <div class="img-side">
       <img class="ph" src="images/process-window-view.webp" alt="Дървена конструкция с изглед към планините" data-bg-alt="Дървена конструкция с изглед към планините" data-en-alt="Timber-framed structure with a mountain view">
       <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
@@ -1144,27 +1157,30 @@
 
     <div class="masonry" id="gallery">
       <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-1.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Къща в Драгалевци" data-en-html="Dragalevtsi House">Къща в Драгалевци</span></div></div>
       <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-2.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Културен център Изток" data-en-html="Iztok Cultural Center">Културен център Изток</span></div></div>
       <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-3.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Апартамент на ул. „Раковски“" data-en-html="Rakovski Street Apartment">Апартамент на ул. „Раковски“</span></div></div>
       <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-4.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Къща в Бояна" data-en-html="Boyana House">Къща в Бояна</span></div></div>
       <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-5.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Лофт в Хладилника" data-en-html="Hladilnika Loft">Лофт в Хладилника</span></div></div>
       <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-6.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Библиотека „Люлин“" data-en-html="Lyulin Public Library">Библиотека „Люлин“</span></div></div>
       <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-7.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Къща в Симеоново" data-en-html="Simeonovo House">Къща в Симеоново</span></div></div>
       <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-8.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Пентхаус в центъра" data-en-html="Downtown Penthouse">Пентхаус в центъра</span></div></div>
       <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-9.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
-        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Проект „[ПЛЕЙСХОЛДЪР]“" data-en-html="Project “[PLACEHOLDER]”">Проект „[ПЛЕЙСХОЛДЪР]“</span></div></div>
+        <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Спортна зала „Слатина“" data-en-html="Slatina Sports Hall">Спортна зала „Слатина“</span></div></div>
     </div>
 
     <div class="center-btn reveal">
-      <a href="#" class="btn-outline" style="color:var(--charcoal);border-color:var(--charcoal);" data-bg-html="Разгледай всички проекти →" data-en-html="View all projects →">Разгледай всички проекти →</a>
+      <a href="#gallery" id="galleryToggle" class="btn-outline" style="color:var(--charcoal);border-color:var(--charcoal);"
+         data-bg-more="Разгледай всички проекти →" data-en-more="View all projects →"
+         data-bg-less="Покажи по-малко ↑" data-en-less="Show less ↑"
+         data-bg-html="Разгледай всички проекти →" data-en-html="View all projects →">Разгледай всички проекти →</a>
     </div>
   </div>
 </section>
@@ -1175,8 +1191,8 @@
   <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
   <div class="testimonial-text">
     <div class="stars">★★★★★</div>
-    <blockquote data-bg-html="„[ОТЗИВ — кратък цитат от клиент за работата със студиото и крайния резултат.]“" data-en-html="“[REVIEW — a short quote from a client about working with the studio and the final result.]”">„[ОТЗИВ — кратък цитат от клиент за работата със студиото и крайния резултат.]“</blockquote>
-    <div class="author" data-bg-html="— [ИМЕ], клиент" data-en-html="— [NAME], client">— [ИМЕ], клиент</div>
+    <blockquote data-bg-html="„LUMA превърнаха неясната ни идея в проект, който заработи именно както си го представяхме — с внимание към всеки детайл.“" data-en-html="“LUMA turned our vague idea into a project that worked exactly as we imagined — with attention to every detail.”">„LUMA превърнаха неясната ни идея в проект, който заработи именно както си го представяхме — с внимание към всеки детайл.“</blockquote>
+    <div class="author" data-bg-html="— Ивайло, клиент" data-en-html="— Ivaylo, client">— Ивайло, клиент</div>
   </div>
 </section>
 
@@ -1191,22 +1207,22 @@
       <div class="footer-contact">
         <h3 data-bg-html="Контакти" data-en-html="Contact">Контакти</h3>
         <div class="contact-line" data-bg-html='<strong>Имейл</strong>
-          [ИМЕЙЛ]' data-en-html='<strong>Email</strong>
-          [EMAIL]'>
+          info@luma-architecture.bg' data-en-html='<strong>Email</strong>
+          info@luma-architecture.bg'>
           <strong>Имейл</strong>
-          [ИМЕЙЛ]
+          info@luma-architecture.bg
         </div>
         <div class="contact-line" data-bg-html='<strong>Телефон</strong>
-          [ТЕЛЕФОН]' data-en-html='<strong>Phone</strong>
-          [PHONE]'>
+          +359 2 981 47 23' data-en-html='<strong>Phone</strong>
+          +359 2 981 47 23'>
           <strong>Телефон</strong>
-          [ТЕЛЕФОН]
+          +359 2 981 47 23
         </div>
         <div class="contact-line" data-bg-html='<strong>Адрес</strong>
-          [АДРЕС]' data-en-html='<strong>Address</strong>
-          [ADDRESS]'>
+          бул. „Витоша“ 89, София' data-en-html='<strong>Address</strong>
+          89 Vitosha Blvd, Sofia'>
           <strong>Адрес</strong>
-          [АДРЕС]
+          бул. „Витоша“ 89, София
         </div>
         <div class="contact-line" data-bg-html='<strong>Работно време</strong>
           Пон–Пет, 09:00–18:00' data-en-html='<strong>Working hours</strong>
@@ -1215,9 +1231,9 @@
           Пон–Пет, 09:00–18:00
         </div>
         <div class="social-icons">
-          <a href="#" aria-label="Instagram">IG</a>
-          <a href="#" aria-label="Facebook">FB</a>
-          <a href="#" aria-label="Houzz">HZ</a>
+          <a aria-label="Instagram">IG</a>
+          <a aria-label="Facebook">FB</a>
+          <a aria-label="Houzz">HZ</a>
         </div>
       </div>
 
@@ -1243,8 +1259,8 @@
     </div>
   </div>
 
-  <div class="footer-bottom" data-bg-html="© 2026 [ИМЕ НА СТУДИО]. Всички права запазени." data-en-html="© 2026 [STUDIO NAME]. All rights reserved.">
-    © 2026 [ИМЕ НА СТУДИО]. Всички права запазени.
+  <div class="footer-bottom" data-bg-html="© 2026 LUMA Architecture. Всички права запазени." data-en-html="© 2026 LUMA Architecture. All rights reserved.">
+    © 2026 LUMA Architecture. Всички права запазени.
   </div>
 </footer>
 
@@ -1302,8 +1318,8 @@
 
   // Language switch
   const TITLES = {
-    bg: '[ИМЕ НА СТУДИО] — Архитектурно студио',
-    en: '[STUDIO NAME] — Architecture Studio'
+    bg: 'LUMA Architecture — Архитектурно студио',
+    en: 'LUMA Architecture — Architecture Studio'
   };
   function applyLang(lang) {
     document.documentElement.lang = lang;
@@ -1317,6 +1333,16 @@
       el.setAttribute('alt', el.getAttribute('data-' + lang + '-alt'));
     });
     document.title = TITLES[lang];
+    document.querySelectorAll('meta[data-' + lang + '-content]').forEach(m => {
+      m.setAttribute('content', m.getAttribute('data-' + lang + '-content'));
+    });
+    const ogTitle = document.getElementById('ogTitle');
+    if (ogTitle) ogTitle.setAttribute('content', TITLES[lang]);
+    const ogDesc = document.getElementById('ogDesc');
+    const metaDesc = document.getElementById('metaDesc');
+    if (ogDesc && metaDesc) ogDesc.setAttribute('content', metaDesc.getAttribute('content'));
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute('content', lang === 'en' ? 'en_US' : 'bg_BG');
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
@@ -1330,17 +1356,25 @@
   // Mobile hamburger menu
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
-  hamburgerBtn.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
+  function setMenu(isOpen) {
+    mobileMenu.classList.toggle('open', isOpen);
     hamburgerBtn.classList.toggle('open', isOpen);
     hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-  });
+    // Докато менюто е отворено, страницата под него не се скролва.
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  hamburgerBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
   mobileMenu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      hamburgerBtn.classList.remove('open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-    });
+    a.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      setMenu(false);
+      hamburgerBtn.focus();
+    }
+  });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
   });
 
   // Contact form feedback
@@ -1352,23 +1386,57 @@
     contactForm.reset();
   });
 
-  // Project filters
+  // Project filters + "view all" expand
+  const PREVIEW_COUNT = 6;
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('#gallery .card');
+  const cards = Array.from(document.querySelectorAll('#gallery .card'));
+  const galleryToggle = document.getElementById('galleryToggle');
+  let activeFilter = 'all';
+  let expanded = false;
+
+  function renderGallery() {
+    const matching = cards.filter(c => activeFilter === 'all' || c.dataset.cat === activeFilter);
+    cards.forEach(card => {
+      const index = matching.indexOf(card);
+      const visible = index !== -1 && (expanded || index < PREVIEW_COUNT);
+      card.classList.toggle('show', visible);
+    });
+
+    // Бутонът има смисъл само когато има какво повече да се покаже.
+    const hasHidden = matching.length > PREVIEW_COUNT;
+    galleryToggle.parentElement.style.display = hasHidden ? '' : 'none';
+    const key = expanded ? 'less' : 'more';
+    galleryToggle.setAttribute('data-bg-html', galleryToggle.getAttribute('data-bg-' + key));
+    galleryToggle.setAttribute('data-en-html', galleryToggle.getAttribute('data-en-' + key));
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'bg';
+    galleryToggle.innerHTML = galleryToggle.getAttribute('data-' + lang + '-html');
+    return matching;
+  }
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      cards.forEach(card => {
-        if (filter === 'all' || card.dataset.cat === filter) {
-          card.classList.add('show');
-        } else {
-          card.classList.remove('show');
-        }
-      });
+      activeFilter = btn.dataset.filter;
+      expanded = false;
+      renderGallery();
     });
   });
+
+  galleryToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    const wasExpanded = expanded;
+    expanded = !expanded;
+    const matching = renderGallery();
+    // При отваряне скролваме до първия новооткрит проект, при затваряне — в началото на галерията.
+    const target = wasExpanded ? document.getElementById('gallery') : matching[PREVIEW_COUNT];
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+
+  renderGallery();
 </script>
 
 </body>
