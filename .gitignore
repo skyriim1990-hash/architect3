@@ -1,1 +1,5 @@
 .claude/
+_qa/
+node_modules/
+.vercel/
+.DS_Store

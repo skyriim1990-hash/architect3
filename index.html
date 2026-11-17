@@ -10,6 +10,9 @@
 <meta property="og:title" id="ogTitle" content="LUMA Architecture — Архитектурно студио">
 <meta property="og:description" id="ogDesc" content="LUMA Architecture — архитектурно студио: архитектурно проектиране, интериорен дизайн, 3D визуализации и авторски надзор.">
 <meta property="og:locale" content="bg_BG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1d1b">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&family=Domine:wght@400;500&display=swap" rel="stylesheet">
@@ -30,7 +33,7 @@
     --maxw:1240px;
     --serif:"Georgia","Times New Roman",serif;
     --sans:"Helvetica Neue",Arial,sans-serif;
-    --terracotta:#a06b37;
+    --terracotta:#94612f;
     --slate-dark:#2f3b3f;
   }
 
@@ -281,6 +284,19 @@
     white-space:nowrap;
   }
   header.scrolled .logo{color:var(--text-dark);}
+  .skip-link{
+    position:fixed;
+    left:12px;top:-60px;
+    z-index:400;
+    padding:12px 18px;
+    background:var(--charcoal-deep);
+    color:var(--text-light);
+    font-size:14px;
+    border-radius:var(--radius);
+    transition:top 0.2s ease;
+  }
+  .skip-link:focus{top:12px;}
+  main:focus{outline:none;}
   a.logo{cursor:pointer;}
   a.logo:focus-visible{outline:2px solid currentColor;outline-offset:6px;}
   .btn-outline{
@@ -942,7 +958,14 @@
   .footer-form textarea:focus{
     outline:none;
     border-color:var(--wood-light);
+    box-shadow:0 1px 0 0 var(--wood-light);
   }
+  button:focus-visible,
+  a:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+  .nav-right-links a:focus-visible,
+  .filter-btn:focus-visible,
+  .btn-outline:focus-visible,
+  .link-arrow:focus-visible{outline-offset:6px;}
   .footer-form textarea{resize:vertical;min-height:80px;}
   .footer-form button{
     margin-top:10px;
@@ -1023,7 +1046,7 @@
     .card-overlay{opacity:1;transform:none;}
     .card:hover .ph{transform:none;}
   }
-  .card:focus-visible{outline:2px solid var(--wood-light);outline-offset:3px;}
+  .card:focus-visible{outline:2px solid var(--charcoal);outline-offset:3px;}
 
   /* Индикатори на каруселa */
   .hero-dots{
@@ -1124,6 +1147,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main" data-bg-html="Към съдържанието" data-en-html="Skip to content">Към съдържанието</a>
+
 <header id="siteHeader">
   <div class="wrap">
     <a class="logo" id="logoHome" href="./" data-bg-html="LUMA Architecture" data-en-html="LUMA Architecture">LUMA Architecture</a>
@@ -1160,11 +1185,12 @@
   </div>
 </div>
 
+<main id="main" tabindex="-1">
 <!-- ============ HERO ============ -->
 <section class="hero" id="heroCarousel">
-  <img class="hero-slide-img active" src="images/hero-1.webp" alt="Модерна къща с басейн през деня" data-bg-alt="Модерна къща с басейн през деня" data-en-alt="Modern house with a pool in daylight">
-  <img class="hero-slide-img" src="images/hero-2.webp" alt="Съвременна архитектурна фасада" data-bg-alt="Съвременна архитектурна фасада" data-en-alt="Contemporary architectural facade">
-  <img class="hero-slide-img" src="images/hero-3.webp" alt="Къща с вътрешен двор и осветен басейн вечер" data-bg-alt="Къща с вътрешен двор и осветен басейн вечер" data-en-alt="House with a courtyard and illuminated pool at night">
+  <img class="hero-slide-img active" src="images/hero-1.webp" width="1920" height="1274" fetchpriority="high" decoding="async" alt="Модерна къща с басейн през деня" data-bg-alt="Модерна къща с басейн през деня" data-en-alt="Modern house with a pool in daylight">
+  <img class="hero-slide-img" src="images/hero-2.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="Съвременна архитектурна фасада" data-bg-alt="Съвременна архитектурна фасада" data-en-alt="Contemporary architectural facade">
+  <img class="hero-slide-img" src="images/hero-3.webp" width="1920" height="1285" loading="lazy" decoding="async" alt="Къща с вътрешен двор и осветен басейн вечер" data-bg-alt="Къща с вътрешен двор и осветен басейн вечер" data-en-alt="House with a courtyard and illuminated pool at night">
   <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
 
   <div class="hero-text-wrap">
@@ -1256,7 +1282,7 @@
 <section class="philosophy" id="philosophy">
   <div class="phi-block reveal">
     <div class="img-side">
-      <img class="ph" src="images/philosophy-1.webp" alt="Архитектурен детайл с естествена светлина" data-bg-alt="Архитектурен детайл с естествена светлина" data-en-alt="Architectural detail with natural light">
+      <img class="ph" src="images/philosophy-1.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Архитектурен детайл с естествена светлина" data-bg-alt="Архитектурен детайл с естествена светлина" data-en-alt="Architectural detail with natural light">
       <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
     </div>
     <div class="text-side">
@@ -1277,7 +1303,7 @@
 
   <div class="phi-block alt reveal" id="process">
     <div class="img-side">
-      <img class="ph" src="images/process-window-view.webp" alt="Дървена конструкция с изглед към планините" data-bg-alt="Дървена конструкция с изглед към планините" data-en-alt="Timber-framed structure with a mountain view">
+      <img class="ph" src="images/process-window-view.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Дървена конструкция с изглед към планините" data-bg-alt="Дървена конструкция с изглед към планините" data-en-alt="Timber-framed structure with a mountain view">
       <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
     </div>
     <div class="text-side">
@@ -1302,7 +1328,7 @@
 
     <div class="services-grid reveal">
       <div class="img-side">
-        <img class="ph" src="images/services-1.webp" alt="Архитектурен проект в процес на разработка" data-bg-alt="Архитектурен проект в процес на разработка" data-en-alt="Architectural project in development">
+        <img class="ph" src="images/services-1.webp" width="900" height="506" loading="lazy" decoding="async" alt="Архитектурен проект в процес на разработка" data-bg-alt="Архитектурен проект в процес на разработка" data-en-alt="Architectural project in development">
         <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
       </div>
       <div class="services-list">
@@ -1344,23 +1370,23 @@
     </div>
 
     <div class="masonry" id="gallery">
-      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-1.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
+      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-1.webp" width="700" height="587" loading="lazy" decoding="async" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Къща в Драгалевци" data-en-html="Dragalevtsi House">Къща в Драгалевци</span></div></div>
-      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-2.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
+      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-2.webp" width="700" height="467" loading="lazy" decoding="async" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Културен център Изток" data-en-html="Iztok Cultural Center">Културен център Изток</span></div></div>
-      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-3.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
+      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-3.webp" width="700" height="467" loading="lazy" decoding="async" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Апартамент на ул. „Раковски“" data-en-html="Rakovski Street Apartment">Апартамент на ул. „Раковски“</span></div></div>
-      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-4.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
+      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-4.webp" width="700" height="467" loading="lazy" decoding="async" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Къща в Бояна" data-en-html="Boyana House">Къща в Бояна</span></div></div>
-      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-5.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
+      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-5.webp" width="700" height="525" loading="lazy" decoding="async" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Лофт в Хладилника" data-en-html="Hladilnika Loft">Лофт в Хладилника</span></div></div>
-      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-6.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
+      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-6.webp" width="700" height="467" loading="lazy" decoding="async" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Библиотека „Люлин“" data-en-html="Lyulin Public Library">Библиотека „Люлин“</span></div></div>
-      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-7.webp" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
+      <div class="card show reveal" data-cat="residential"><img class="ph" src="images/gallery-7.webp" width="700" height="700" loading="lazy" decoding="async" alt="Жилищен архитектурен проект" data-bg-alt="Жилищен архитектурен проект" data-en-alt="Residential architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Жилищен" data-en-html="Residential">Жилищен</span><span class="name" data-bg-html="Къща в Симеоново" data-en-html="Simeonovo House">Къща в Симеоново</span></div></div>
-      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-8.webp" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
+      <div class="card show reveal" data-cat="interior"><img class="ph" src="images/gallery-8.webp" width="700" height="394" loading="lazy" decoding="async" alt="Интериорен дизайн — архитектурен проект" data-bg-alt="Интериорен дизайн — архитектурен проект" data-en-alt="Interior design — architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Интериор" data-en-html="Interior">Интериор</span><span class="name" data-bg-html="Пентхаус в центъра" data-en-html="Downtown Penthouse">Пентхаус в центъра</span></div></div>
-      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-9.webp" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
+      <div class="card show reveal" data-cat="public"><img class="ph" src="images/gallery-9.webp" width="700" height="467" loading="lazy" decoding="async" alt="Обществена сграда — архитектурен проект" data-bg-alt="Обществена сграда — архитектурен проект" data-en-alt="Public building — architecture project">
         <div class="card-overlay"><span class="cat" data-bg-html="Обществен" data-en-html="Public">Обществен</span><span class="name" data-bg-html="Спортна зала „Слатина“" data-en-html="Slatina Sports Hall">Спортна зала „Слатина“</span></div></div>
     </div>
 
@@ -1375,7 +1401,7 @@
 
 <!-- ============ TESTIMONIALS ============ -->
 <section class="testimonial reveal" style="padding:0; position:relative;">
-  <img class="ph" src="images/testimonial-1.webp" alt="Реализиран архитектурен проект на студиото" data-bg-alt="Реализиран архитектурен проект на студиото" data-en-alt="A completed project by the studio">
+  <img class="ph" src="images/testimonial-1.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Реализиран архитектурен проект на студиото" data-bg-alt="Реализиран архитектурен проект на студиото" data-en-alt="A completed project by the studio">
   <span class="stock-tag" data-bg-html="Примерна снимка" data-en-html="Sample photo">Примерна снимка</span>
   <div class="testimonial-text">
     <div class="stars">★★★★★</div>
@@ -1383,6 +1409,8 @@
     <div class="author" data-bg-html="— Ивайло, клиент" data-en-html="— Ivaylo, client">— Ивайло, клиент</div>
   </div>
 </section>
+
+</main>
 
 <!-- ============ FOOTER / CONTACT ============ -->
 <footer id="contact">
