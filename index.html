@@ -478,18 +478,22 @@
     50%{transform:translateY(8px);}
   }
   /* ============ INTRO SPLIT ============ */
+  /* Наклонът е направен само с фонов градиент (без clip-path), за да не се
+     "чупи" и да не става права линия при скрол над каруселa с анимираната снимка. */
   .intro-diagonal{
+    --slant:60px;
     position:relative;
-    background:var(--bg-white);
-    margin-top:-60px;
+    z-index:1;
+    margin-top:calc(var(--slant) * -1);
     padding:160px 0 90px;
-    clip-path:polygon(0 60px, 100% 0, 100% 100%, 0 100%);
+    background:
+      linear-gradient(to bottom right, rgba(255,255,255,0) calc(50% - 0.5px), var(--bg-white) calc(50% + 0.5px)) 0 0 / 100% var(--slant) no-repeat,
+      linear-gradient(var(--bg-white), var(--bg-white)) 0 var(--slant) / 100% calc(100% - var(--slant)) no-repeat;
   }
   @media (max-width:700px){
     .intro-diagonal{
-      margin-top:-40px;
+      --slant:40px;
       padding-top:140px;
-      clip-path:polygon(0 40px, 100% 0, 100% 100%, 0 100%);
     }
   }
   .intro-grid{
